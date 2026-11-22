@@ -249,6 +249,20 @@ A closed one-line grammar plus a host allowlist (`$HK/verify-hosts.txt`). It dec
 
 Moves cards on obvious signals only, forward only, with daily caps, a kill switch and `undo`. Never edits an item.
 
+## See your tickets on one page: `hq-lite`
+
+    ./install.sh --only hq-lite
+    python3 $HK/hq-lite/hq.py --out ~/hq
+
+Writes one `hq.html` from your own ledger. No scripts, no network; open it from disk.
+
+## Put that page online, behind a sign-in: `hq-cloud`
+
+    ./install.sh --only hq-cloud
+    bash $HK/hq-cloud/hq-publish.sh --name my-hq --denylist ~/never-online.txt --build-only
+
+Your own Cloudflare account only; scans first and refuses on any finding. Steps: `docs/CLOUD-HQ.md`.
+
 ## Taking a piece out
 
 Delete its folder under `~/.claude/hubkit` and remove its entry from your `settings.json`.
