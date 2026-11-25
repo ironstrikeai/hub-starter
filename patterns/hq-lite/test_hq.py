@@ -57,6 +57,16 @@ class Hq(unittest.TestCase):
         self.assertRegex(page, r"Recently closed \(1\)")
         self.assertIn("proof: receipt saved", page)
 
+    def test_only_the_kit_waiting_status_counts_and_no_private_names_ship(self):
+        # needs-operator is the only waiting status the kit's ledger defines
+        ev = ledger_lines() + [{"event": "status", "id": "T-5", "status": "needs-" + "al" + "der"}]
+        _, page, _ = run(jl(ev))
+        self.assertRegex(page, r"Waiting on you \(1\)")
+        with open(HQ) as f:
+            src = f.read().lower()
+        for word in ("al" + "der", "needs-" + "user"):
+            self.assertNotIn(word, src)
+
     def test_no_network_no_script_no_link(self):
         _, page, _ = run(jl(ledger_lines()))
         self.assertNotIn("fetch(", page)

@@ -122,6 +122,52 @@ class Publish(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(e.called())
 
+    def test_trailing_value_flag_exits_2_with_usage_and_does_not_hang(self):
+        for flag in ("--name", "--ledger", "--reports", "--denylist"):
+            e = Env()
+            args = ["bash", PUBLISH, "--name", "my-hq", flag] if flag != "--name" else ["bash", PUBLISH, flag]
+            try:
+                r = subprocess.run(args, capture_output=True, text=True, timeout=10, env=dict(os.environ, WRANGLER=e.stub))
+            except subprocess.TimeoutExpired:
+                self.fail(f"{flag} as the last argument hangs")
+            self.assertEqual(r.returncode, 2, flag)
+            self.assertIn("usage", r.stderr)
+            self.assertFalse(e.called())
+
+    def test_denylist_with_no_usable_terms_refuses_and_never_deploys(self):
+        for body in ("# only a comment\n", "", "3M\n", "ab\n# x\n", "---\n"):
+            e = Env()
+            with open(e.deny, "w") as f:
+                f.write(body)
+            r = e.publish("--name", "my-hq")
+            self.assertEqual(r.returncode, 1, repr(body) + r.stdout + r.stderr)
+            self.assertFalse(e.called(), repr(body))
+            self.assertIn("denylist", r.stderr)
+
+    def test_denylist_with_one_dropped_short_term_is_loud(self):
+        e = Env()
+        with open(e.deny, "w") as f:
+            f.write(FAKE_NAME + "\n3M\n")
+        r = e.publish("--name", "my-hq")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertFalse(e.called())
+        self.assertIn("under 3 letters", r.stderr)
+
+    def test_good_denylist_reports_its_term_count(self):
+        e = Env()
+        r = e.publish("--name", "my-hq", "--build-only")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("1 denylist terms loaded", r.stdout)
+
+    def test_setup_doc_names_the_worker_for_the_secret_and_explains_v020(self):
+        doc = os.path.join(HERE, "..", "..", "docs", "CLOUD-HQ.md")
+        if not os.path.exists(doc):
+            self.skipTest("doc not in this layout")
+        text = read(doc)
+        self.assertIn("wrangler secret put PASSCODE --name my-hq", text)
+        self.assertIn("git checkout v0.2.0", text)
+        self.assertIn("--only ledger,hq-lite,hq-cloud", text)
+
     def test_script_never_touches_login_files(self):
         text = read(PUBLISH)
         for needle in ("API_" + "TOKEN", "CLOUDFLARE_" + "API", ".wrangler/config", "oauth", "printenv", "curl"):

@@ -31,15 +31,33 @@ def squash(s: str) -> str:
 def load_deny(paths):
     terms = []
     for p in paths:
+        got, dropped = 0, 0
         try:
             with open(p, encoding="utf-8") as f:
                 for line in f:
-                    t = squash(line.split("#", 1)[0])
+                    raw = line.split("#", 1)[0].strip()
+                    if not raw:
+                        continue
+                    t = squash(raw)
                     if len(t) >= 3:
                         terms.append(t)
+                        got += 1
+                    else:
+                        dropped += 1
         except OSError as e:
             print(f"hq_scan: cannot read denylist {p}: {e.strerror}", file=sys.stderr)
             sys.exit(2)
+        # a never-online list that protects nothing, or silently skips a word, must be loud
+        if got == 0:
+            print(f"hq_scan: denylist {p} has no usable terms (comments and words under 3 letters are ignored). "
+                  "Refusing: it would protect nothing.", file=sys.stderr)
+            sys.exit(2)
+        if dropped:
+            print(f"hq_scan: denylist {p} has {dropped} term(s) under 3 letters that cannot be matched safely. "
+                  "Lengthen them (for example 3M becomes 3M Company) or remove them.", file=sys.stderr)
+            sys.exit(2)
+    if paths:
+        print(f"hq_scan: {len(terms)} denylist terms loaded")
     return terms
 
 

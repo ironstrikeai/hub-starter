@@ -18,7 +18,7 @@ import os
 import sys
 
 OPEN = ("open", "active")
-WAITING = ("needs-operator", "needs-owner", "needs-user")
+WAITING = ("needs-operator",)
 DONE = ("done", "dropped")
 
 

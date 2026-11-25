@@ -14,12 +14,18 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 HQ_PY="${HQ_PY:-$HERE/../hq-lite/hq.py}"
 WRANGLER="${WRANGLER:-npx wrangler}"
 name=""; ledger=""; reports=""; build_only=0; deny=()
+usage() { echo "usage: hq-publish.sh --name WORKER_NAME [--ledger FILE] [--reports DIR] [--denylist FILE]... [--build-only]" >&2; exit 2; }
 while [ $# -gt 0 ]; do
   case "$1" in
-    --name) name="${2:-}"; shift 2;;
-    --ledger) ledger="${2:-}"; shift 2;;
-    --reports) reports="${2:-}"; shift 2;;
-    --denylist) deny+=(--denylist "${2:-}"); shift 2;;
+    --name|--ledger|--reports|--denylist)
+      [ $# -ge 2 ] || { echo "hq-publish: $1 needs a value" >&2; usage; }
+      case "$1" in
+        --name) name="$2";;
+        --ledger) ledger="$2";;
+        --reports) reports="$2";;
+        --denylist) deny+=(--denylist "$2");;
+      esac
+      shift 2;;
     --build-only) build_only=1; shift;;
     *) echo "hq-publish: unknown argument: $1" >&2; exit 2;;
   esac

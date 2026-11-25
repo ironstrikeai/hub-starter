@@ -16,7 +16,10 @@ name in your never-online file and the script will stop you instead.
 
 ## Before you start
 
-- the `ledger` and `hq-lite` pieces installed (`./install.sh --only ledger,hq-lite,hq-cloud`)
+- kit release v0.2.0 or newer. If you set up from v0.1.0 (what the /start page installs first),
+  go to the folder where you cloned the kit and run `git fetch --tags && git checkout v0.2.0`
+  (or clone again from the same address with `git clone --branch v0.2.0 ADDRESS`). Then run
+  `./install.sh --only ledger,hq-lite,hq-cloud` from that folder. Your ledger and tickets are untouched.
 - Node 18 or newer
 - a free Cloudflare account
 
@@ -24,6 +27,8 @@ name in your never-online file and the script will stop you instead.
 
 1. Log in once, in your own terminal: `npx wrangler login`.
 2. Make a plain text file `~/never-online.txt`, one word or name per line (people, clients, your employer).
+   Every word needs 3 or more letters, and the file needs at least one. A shorter word or an empty
+   list makes the script stop and tell you, instead of quietly protecting nothing.
 3. Build and scan without deploying:
 
        bash ~/.claude/hubkit/hq-cloud/hq-publish.sh --name my-hq --denylist ~/never-online.txt --build-only
@@ -31,7 +36,8 @@ name in your never-online file and the script will stop you instead.
    Expect `build and scan clean`. If it prints `FILE:LINE category` lines, fix those tickets and rerun.
 4. Deploy: the same command without `--build-only`.
 5. Set your sign-in phrase (at least 12 characters, a few random words is fine). Run
-   `npx wrangler secret put PASSCODE` from the folder wrangler deployed, and type the phrase when asked.
+   `npx wrangler secret put PASSCODE --name my-hq` (the same name you gave in step 3, from any folder),
+   and type the phrase when asked.
    Until you do, the page shows the login form and nobody can get in.
 6. Open the address wrangler printed, type your phrase, and your tickets appear. The sign-in lasts 7 days.
 
