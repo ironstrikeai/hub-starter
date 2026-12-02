@@ -211,5 +211,5 @@ tools/test_install.py	582	53 tests: fresh install, second run changes nothing, s
 tools/test_scan.py	1123	Scanner tests: one per leak type	core
 kit/packs.json	95	The six live packs for the plugin generator: plugin name, patterns, dependencies	kit
 tools/build_marketplace.py	225	Turns the patterns into Claude Code plugins: one zip per pack plus a manifest with sha256 and dependencies	core
-tools/test_marketplace.py	222	13 tests: dependencies, same bytes twice, hook paths, validate --strict, install into a scratch HOME, doctor plugin mode, uninstall	core
+tools/test_marketplace.py	224	13 tests: dependencies, same bytes twice, hook paths, validate --strict, install into a scratch HOME, doctor plugin mode, uninstall	core
 tools/test-marketplace.sh	6	Runs the plugin generator tests	core

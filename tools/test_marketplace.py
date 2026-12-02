@@ -84,6 +84,8 @@ class Build(unittest.TestCase):
             self.assertEqual(len(data), p["size"])
 
     def test_same_input_gives_same_zip_bytes(self):
+        import time
+        time.sleep(2.2)          # zip timestamps have 2-second resolution: a clock-stamped zip must differ
         again = load_manifest(build_to("b"))
         self.assertEqual([(p["plugin"], p["sha256"]) for p in self.man["plugins"]],
                          [(p["plugin"], p["sha256"]) for p in again["plugins"]])
