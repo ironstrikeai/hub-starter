@@ -8,7 +8,7 @@ ROOT="$(dirname "$HERE")"
 case "${1:-}" in --core|--full) ;; *) echo "usage: test-all.sh --core|--full"; exit 2;; esac
 export PYTHONDONTWRITEBYTECODE=1   # keep the tree clean so prepush sees no stray files
 rc=0
-for t in tools/test-scan.sh tools/test-install.sh tools/test-ship-slice.sh kit/test.sh docs/test.sh tools/e2e.sh; do
+for t in tools/test-scan.sh tools/test-install.sh tools/test-ship-slice.sh kit/test.sh docs/test.sh tools/e2e.sh tools/test-marketplace.sh; do
   bash "$ROOT/$t" >/dev/null 2>&1 && echo "core: PASS $t" || { echo "core: FAIL $t"; rc=1; }
 done
 if [ "${1:-}" = "--full" ]; then

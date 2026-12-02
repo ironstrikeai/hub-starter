@@ -1,0 +1,95 @@
+{
+  "packs_version": 1,
+  "note": "Pack list for the plugin generator (tools/build_marketplace.py). Mirrors the live kit-pack rows of the picker catalog.",
+  "packs": [
+    {
+      "id": "starter-core",
+      "plugin": "kit-core",
+      "title": "Starter kit core",
+      "summary": "A to-do list that cannot close without proof, a report check, a health check, a stopped-job alarm, reviewer helpers and memory folders.",
+      "patterns": [
+        "ledger",
+        "report-gate",
+        "deadman",
+        "doctor",
+        "secret-scan-precommit",
+        "gate-agents",
+        "memory"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "many-chats",
+      "plugin": "kit-many-chats",
+      "title": "Many-chats pack",
+      "summary": "One owner per task and per project, the next task for an idle chat, a sweep for dead chats, and a wake-me-only-for-serious rule.",
+      "patterns": [
+        "ticket-lock",
+        "dup-worker-check",
+        "lane-lock",
+        "work-loop",
+        "sweep",
+        "wake-gate"
+      ],
+      "depends_on": [
+        "kit-core"
+      ]
+    },
+    {
+      "id": "always-running",
+      "plugin": "kit-always-running",
+      "title": "Always-running pack",
+      "summary": "Copy-and-edit schedules that keep work going while you are away, plus a low-disk check. Your computer has to stay awake.",
+      "patterns": [
+        "schedule-examples",
+        "disk-guard"
+      ],
+      "depends_on": [
+        "kit-core"
+      ]
+    },
+    {
+      "id": "measure-improve",
+      "plugin": "kit-measure-improve",
+      "title": "Measure-and-improve pack",
+      "summary": "Fail-rate numbers, a list of failures that keep coming back, an improvement rule for an empty queue, and past-incident checks.",
+      "patterns": [
+        "gate-metrics",
+        "failure-register",
+        "improve",
+        "diff-triggers"
+      ],
+      "depends_on": [
+        "kit-core"
+      ]
+    },
+    {
+      "id": "decision-cards",
+      "plugin": "kit-decision-cards",
+      "title": "Decision cards and tidy board",
+      "summary": "A check on question cards, an honest board, tidy intake for new items, and a strict line that proves a finished item is live.",
+      "patterns": [
+        "card-guard",
+        "board-keeper",
+        "groomer",
+        "verify-watch"
+      ],
+      "depends_on": [
+        "kit-core"
+      ]
+    },
+    {
+      "id": "capped-builder",
+      "plugin": "kit-capped-builder",
+      "title": "Capped builder",
+      "summary": "A builder helper with a hard cap on tool calls, and a guard that refuses any helper started with no model named.",
+      "patterns": [
+        "turn-cap-builder",
+        "model-guard"
+      ],
+      "depends_on": [
+        "kit-core"
+      ]
+    }
+  ]
+}

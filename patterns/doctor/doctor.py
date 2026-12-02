@@ -488,8 +488,58 @@ def render(r):
     return "\n".join(out)
 
 
+def check_plugin_roots(r, roots):
+    """Plugin mode: the kit installed as Claude Code plugins (tools/build_marketplace.py). Reads each plugin folder,
+    never settings.json: plugin.json parses, every dependency is among the given roots, every hook script exists and compiles."""
+    names = {}
+    for root in roots:
+        pj = os.path.join(root, ".claude-plugin", "plugin.json")
+        try:
+            with open(pj) as f:
+                names[root] = json.load(f)
+        except (OSError, ValueError):
+            r.add("FAIL", "plugin %s" % os.path.basename(root), "plugin.json missing or not valid JSON",
+                  "reinstall the plugin: claude plugin uninstall <name> then install it again")
+    have = {d.get("name") for d in names.values() if isinstance(d, dict)}
+    for root, d in names.items():
+        label = "plugin %s" % d.get("name", os.path.basename(root))
+        missing = [x for x in d.get("dependencies", []) if (x if isinstance(x, str) else x.get("name")) not in have]
+        if missing:
+            r.add("FAIL", label, "needs %s, which is not installed" % ", ".join(map(str, missing)),
+                  "install it: claude plugin install %s@<marketplace>" % missing[0])
+            continue
+        hp = os.path.join(root, "hooks", "hooks.json")
+        if not os.path.isfile(hp):
+            r.add("PASS", label, "installed, no hooks")
+            continue
+        try:
+            with open(hp) as f:
+                hooks = json.load(f).get("hooks", {})
+        except (OSError, ValueError, AttributeError):
+            r.add("FAIL", label, "hooks/hooks.json is not valid JSON", "reinstall the plugin")
+            continue
+        bad, count = [], 0
+        for event, groups in hooks.items():
+            for g in groups:
+                for h in g.get("hooks", []):
+                    count += 1
+                    for tok in str(h.get("command", "")).split('"'):
+                        if tok.endswith(".py"):
+                            path = tok.replace("${CLAUDE_PLUGIN_ROOT}", root)
+                            try:
+                                with open(path) as sf:
+                                    compile(sf.read(), path, "exec")
+                            except (OSError, SyntaxError, ValueError):
+                                bad.append(os.path.basename(path))
+        if bad:
+            r.add("FAIL", label, "hook script missing or broken: %s" % bad[0], "reinstall the plugin")
+        else:
+            r.add("PASS", label, "%d hook(s) wired and their scripts compile" % count)
+
+
 def main(argv):
     paste = nolog = False
+    plugin_roots = []
     settings_path = os.environ.get("DOCTOR_SETTINGS") or os.path.expanduser("~/.claude/settings.json")
     it = iter(argv)
     for a in it:
@@ -497,6 +547,12 @@ def main(argv):
             paste = True
         elif a == "--no-log":
             nolog = True
+        elif a == "--plugin-root":
+            v = next(it, None)
+            if not v:
+                print(__doc__)
+                return 2
+            plugin_roots.append(os.path.abspath(os.path.expanduser(v)))
         elif a == "--settings":
             v = next(it, None)
             if not v:
@@ -507,6 +563,12 @@ def main(argv):
             print(__doc__)
             return 2
     r = Report()
+    if plugin_roots:
+        check_python(r)
+        check_plugin_roots(r, plugin_roots)
+        text = render(r)
+        print(scrub(text) if paste else text)
+        return 1 if r.counts()["FAIL"] else 0
     for fn in (check_python, check_home):
         fn(r)
     check_hooks(r, settings_path)

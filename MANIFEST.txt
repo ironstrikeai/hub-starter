@@ -1,5 +1,5 @@
 # path	lines	purpose	pattern  (every shipped file; prepush fails if this and git differ)
-.gitignore	5	Keeps build junk, secrets and logs out of git	core
+.gitignore	6	Keeps build junk, secrets and logs out of git	core
 .gitattributes	2	Forces LF line endings on shell and python files so Windows checkouts do not break them	core
 MANIFEST.txt	-	This table: every file that ships	core
 README.md	97	Start here: what it is, 5-minute install, what it never does	docs
@@ -55,7 +55,7 @@ patterns/disk-guard/pattern.json	17	Pattern metadata: files, hook, env, needs	di
 patterns/disk-guard/test.sh	60	Runs the tests in a scratch HOME; --mutate breaks each guard	disk-guard
 patterns/disk-guard/test_disk_guard.py	142	15 tests: thresholds, unreadable disk, build counting, read-only	disk-guard
 patterns/doctor/README.md	107	Pattern guide: what it fixes, install, use, test	doctor
-patterns/doctor/doctor.py	531	Read-only hub health check with exact fixes and a --paste scrub	doctor
+patterns/doctor/doctor.py	593	Read-only hub health check with exact fixes and a --paste scrub	doctor
 patterns/doctor/pattern.json	17	Pattern metadata: files, hook, env, needs	doctor
 patterns/doctor/test.sh	114	Runs the tests in a scratch HOME; --mutate breaks each guard	doctor
 patterns/doctor/test_doctor.py	634	67 tests: break one thing, exactly that line flips; loop tick, Stop arm and register rows; paste scrub; read-only	doctor
@@ -209,3 +209,7 @@ tools/test-scan.sh	8	Runs the scanner tests	core
 tools/test-ship-slice.sh	86	Tests ship-slice against a temp bare remote: non-ff, dirty, planted path, force flags, remote race	core
 tools/test_install.py	582	53 tests: fresh install, second run changes nothing, settings.json untouched, kept files, dry run, pattern.json checks, native-Windows stop	install
 tools/test_scan.py	1123	Scanner tests: one per leak type	core
+kit/packs.json	95	The six live packs for the plugin generator: plugin name, patterns, dependencies	kit
+tools/build_marketplace.py	225	Turns the patterns into Claude Code plugins: one zip per pack plus a manifest with sha256 and dependencies	core
+tools/test_marketplace.py	222	13 tests: dependencies, same bytes twice, hook paths, validate --strict, install into a scratch HOME, doctor plugin mode, uninstall	core
+tools/test-marketplace.sh	6	Runs the plugin generator tests	core
