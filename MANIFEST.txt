@@ -210,6 +210,8 @@ tools/test-ship-slice.sh	86	Tests ship-slice against a temp bare remote: non-ff,
 tools/test_install.py	582	53 tests: fresh install, second run changes nothing, settings.json untouched, kept files, dry run, pattern.json checks, native-Windows stop	install
 tools/test_scan.py	1123	Scanner tests: one per leak type	core
 kit/packs.json	95	The six live packs for the plugin generator: plugin name, patterns, dependencies	kit
-tools/build_marketplace.py	225	Turns the patterns into Claude Code plugins: one zip per pack plus a manifest with sha256 and dependencies	core
+tools/build_marketplace.py	237	Turns the patterns into Claude Code plugins: one zip per pack plus a manifest with sha256 and dependencies	core
 tools/test_marketplace.py	224	13 tests: dependencies, same bytes twice, hook paths, validate --strict, install into a scratch HOME, doctor plugin mode, uninstall	core
-tools/test-marketplace.sh	6	Runs the plugin generator tests	core
+tools/test-marketplace.sh	7	Runs the plugin generator tests	core
+tools/scan_artifacts.py	137	Scrub gate for built plugin zips and the gate Worker bundle: same leak rules as scan.py, member names too, nested zips, never prints matched text	core
+tools/test_scan_artifacts.py	137	8 tests: six planted leak kinds fail, hostile zips, nested and corrupt zips, build fails and removes dist on a leak	core

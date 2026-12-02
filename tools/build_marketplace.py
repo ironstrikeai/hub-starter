@@ -23,6 +23,7 @@ import json
 import os
 import shutil
 import stat
+import subprocess
 import sys
 import zipfile
 
@@ -215,6 +216,17 @@ def main(argv):
         m = build(out, name)
     except Refuse as e:
         print("build_marketplace: refused: %s" % e)
+        return 1
+    # scrub gate: the zips and the manifest must pass the leak scan or the build fails and ships nothing
+    scan_cmd = [sys.executable, os.path.join(ROOT, "tools", "scan_artifacts.py")]
+    deny = os.environ.get("HUBSTARTER_DENYLIST", "")
+    if deny:
+        scan_cmd += ["--denylist", deny]
+    r = subprocess.run(scan_cmd + [os.path.join(out, "dist")], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.stdout.write(r.stdout)
+        shutil.rmtree(os.path.join(out, "dist"), ignore_errors=True)
+        print("build_marketplace: scrub gate FAILED (rc %d); dist removed" % r.returncode)
         return 1
     for p in m["plugins"]:
         print("%-22s %s  %6d bytes  deps=%s" % (p["plugin"], p["sha256"][:12], p["size"], ",".join(p["dependencies"]) or "-"))
