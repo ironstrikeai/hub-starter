@@ -37,5 +37,5 @@ only called after a clean scan.
 
 ## Test
 
-    bash patterns/hq-cloud/test.sh            # 15 Python and 11 Node tests, no network
+    bash patterns/hq-cloud/test.sh            # 20 Python and 11 Node tests, no network
     bash patterns/hq-cloud/test.sh --mutate   # also breaks each guard and checks the tests notice

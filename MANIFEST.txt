@@ -94,11 +94,11 @@ patterns/groomer/pattern.json	24	Pattern metadata: files, hook, env, needs	groom
 patterns/groomer/test.sh	68	Runs the tests in a scratch HOME; --mutate breaks each guard	groomer
 patterns/groomer/test_groomer.py	207	15 tests: modes, finish lines, folding rules, protected sources, hostile titles, counts-only log	groomer
 patterns/hq-cloud/README.md	41	Pattern guide: what it fixes, install, use, test	hq-cloud
-patterns/hq-cloud/hq-publish.sh	51	Build, leak-scan, and only on a clean scan deploy your HQ to your own Cloudflare account	hq-cloud
-patterns/hq-cloud/hq_scan.py	99	Leak check for an HQ bundle: emails, ids, key shapes, hostnames, paths, your own words	hq-cloud
+patterns/hq-cloud/hq-publish.sh	57	Build, leak-scan, and only on a clean scan deploy your HQ to your own Cloudflare account	hq-cloud
+patterns/hq-cloud/hq_scan.py	117	Leak check for an HQ bundle: emails, ids, key shapes, hostnames, paths, your own words	hq-cloud
 patterns/hq-cloud/pattern.json	14	Pattern metadata: files, env, needs	hq-cloud
 patterns/hq-cloud/test.sh	60	Runs the tests in a scratch HOME; --mutate breaks each guard	hq-cloud
-patterns/hq-cloud/test_publish.py	173	15 tests: publish refuses on every planted leak and never calls wrangler; scan categories	hq-cloud
+patterns/hq-cloud/test_publish.py	219	20 tests: publish refuses on every planted leak and never calls wrangler; scan categories	hq-cloud
 patterns/hq-cloud/test_worker.mjs	155	11 tests: no cookie gets login html and zero data, wrong phrase, forged and expired cookies, fail closed	hq-cloud
 patterns/hq-cloud/worker.mjs	117	Cloudflare Worker: sign-in cookie gate in front of your HQ files	hq-cloud
 patterns/hq-cloud/wrangler.template.json	10	Worker config template (name filled in by hq-publish.sh, no account ids)	hq-cloud
@@ -106,7 +106,7 @@ patterns/hq-lite/README.md	36	Pattern guide: what it fixes, install, use, test	h
 patterns/hq-lite/hq.py	157	Turns your ledger into one static HQ page (no scripts, no network)	hq-lite
 patterns/hq-lite/pattern.json	14	Pattern metadata: files, env, needs	hq-lite
 patterns/hq-lite/test.sh	43	Runs the tests in a scratch HOME; --mutate breaks each guard	hq-lite
-patterns/hq-lite/test_hq.py	116	11 tests: titles render, sections, escaping, bad lines, reused ids, no network	hq-lite
+patterns/hq-lite/test_hq.py	126	12 tests: titles render, sections, escaping, bad lines, reused ids, no network	hq-lite
 patterns/improve/README.md	118	Pattern guide: sources, refusal reasons, measured closure, limits	core
 patterns/improve/bug_sweep.py	360	Bug sweep: runs the operator's smoke command on unswept merged work; a failure becomes a candidate	core
 patterns/improve/improve.py	679	Empty-queue policy: capped, evidence-backed candidates; closes only on its own before/after reading	core

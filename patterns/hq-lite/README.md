@@ -32,5 +32,5 @@ page is HTML-escaped, so a ticket title cannot run code.
 
 ## Test
 
-    bash patterns/hq-lite/test.sh            # 11 tests
+    bash patterns/hq-lite/test.sh            # 12 tests
     bash patterns/hq-lite/test.sh --mutate   # also breaks each guard and checks the tests notice
