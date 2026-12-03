@@ -1,0 +1,9 @@
+{
+  "name": "kit-core",
+  "version": "0.2.0",
+  "description": "A to-do list that cannot close without proof, a report check, a health check, a stopped-job alarm, reviewer helpers and memory folders.",
+  "author": {
+    "name": "Ironstrike"
+  },
+  "license": "MIT"
+}

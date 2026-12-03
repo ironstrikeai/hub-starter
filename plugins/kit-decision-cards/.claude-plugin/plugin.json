@@ -1,0 +1,12 @@
+{
+  "name": "kit-decision-cards",
+  "version": "0.2.0",
+  "description": "A check on question cards, an honest board, tidy intake for new items, and a strict line that proves a finished item is live.",
+  "author": {
+    "name": "Ironstrike"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "kit-core"
+  ]
+}

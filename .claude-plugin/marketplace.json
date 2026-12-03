@@ -1,0 +1,39 @@
+{
+  "name": "ironstrike-kit",
+  "description": "Ironstrike Claude Code starter kit (open install from GitHub)",
+  "owner": {
+    "name": "Ironstrike"
+  },
+  "plugins": [
+    {
+      "name": "kit-core",
+      "source": "./plugins/kit-core",
+      "description": "A to-do list that cannot close without proof, a report check, a health check, a stopped-job alarm, reviewer helpers and memory folders."
+    },
+    {
+      "name": "kit-many-chats",
+      "source": "./plugins/kit-many-chats",
+      "description": "One owner per task and per project, the next task for an idle chat, a sweep for dead chats, and a wake-me-only-for-serious rule."
+    },
+    {
+      "name": "kit-always-running",
+      "source": "./plugins/kit-always-running",
+      "description": "Copy-and-edit schedules that keep work going while you are away, plus a low-disk check. Your computer has to stay awake."
+    },
+    {
+      "name": "kit-measure-improve",
+      "source": "./plugins/kit-measure-improve",
+      "description": "Fail-rate numbers, a list of failures that keep coming back, an improvement rule for an empty queue, and past-incident checks."
+    },
+    {
+      "name": "kit-decision-cards",
+      "source": "./plugins/kit-decision-cards",
+      "description": "A check on question cards, an honest board, tidy intake for new items, and a strict line that proves a finished item is live."
+    },
+    {
+      "name": "kit-capped-builder",
+      "source": "./plugins/kit-capped-builder",
+      "description": "A builder helper with a hard cap on tool calls, and a guard that refuses any helper started with no model named."
+    }
+  ]
+}

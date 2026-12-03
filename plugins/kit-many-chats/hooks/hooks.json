@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/dup-worker-check/dup-worker-hook.py\""
+          }
+        ],
+        "matcher": "Agent|Task"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kit-always-running",
+  "version": "0.2.0",
+  "description": "Copy-and-edit schedules that keep work going while you are away, plus a low-disk check. Your computer has to stay awake.",
+  "author": {
+    "name": "Ironstrike"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "kit-core"
+  ]
+}

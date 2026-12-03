@@ -1,5 +1,57 @@
 # hub-starter
 
+## Install the Claude Code starter kit (Windows, easiest way)
+
+1. Press the **Windows key**.
+2. Type **PowerShell** and press **Enter**. A blue window opens.
+3. Copy this ONE line, right-click in the blue window to paste it, then press **Enter**:
+
+```
+irm https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.ps1 | iex
+```
+
+That installs Everything. It sets up Git and Claude Code first if you do not have them (Windows may ask you to say yes), which takes a few minutes. When it says Done, type `claude` and press Enter.
+
+Everything comes from github.com. No other site is needed for the kit itself.
+
+**Mac or Linux:** open Terminal, paste this line, press Return:
+
+```
+curl -fsSL https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.sh | bash
+```
+
+### What you can pick
+
+The basics (core) always come with it. The rest are optional parts:
+
+| Part | What it gives you |
+| --- | --- |
+| `many-chats` | Several Claude chats at once without stepping on each other |
+| `decision-cards` | Questions and a tidy to-do list |
+| `capped-builder` | A helper with a safety limit |
+| `measure-improve` | See what goes wrong, fix it |
+| `always-running` | Keeps working while you are away (your computer has to stay awake) |
+
+To install only some parts, add a list.
+
+Windows (paste in PowerShell):
+
+```
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.ps1))) -Parts many-chats,decision-cards
+```
+
+Mac or Linux:
+
+```
+curl -fsSL https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.sh | bash -s -- --parts many-chats,decision-cards
+```
+
+Running it again with different parts adds those parts; it does not remove the ones already there. Remove a part any time with `claude plugin uninstall kit-<part>@ironstrike-kit`.
+
+---
+
+## Developer install (patterns, from a clone)
+
 Small, separate tools that make an AI coding assistant (Claude Code) trustworthy
 when you hand it real work. Take one piece or take them all.
 

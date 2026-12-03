@@ -1,0 +1,12 @@
+{
+  "name": "kit-capped-builder",
+  "version": "0.2.0",
+  "description": "A builder helper with a hard cap on tool calls, and a guard that refuses any helper started with no model named.",
+  "author": {
+    "name": "Ironstrike"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "kit-core"
+  ]
+}

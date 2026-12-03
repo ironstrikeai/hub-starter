@@ -1,0 +1,12 @@
+{
+  "name": "kit-measure-improve",
+  "version": "0.2.0",
+  "description": "Fail-rate numbers, a list of failures that keep coming back, an improvement rule for an empty queue, and past-incident checks.",
+  "author": {
+    "name": "Ironstrike"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "kit-core"
+  ]
+}

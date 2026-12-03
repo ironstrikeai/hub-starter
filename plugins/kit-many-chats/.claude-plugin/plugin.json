@@ -1,0 +1,12 @@
+{
+  "name": "kit-many-chats",
+  "version": "0.2.0",
+  "description": "One owner per task and per project, the next task for an idle chat, a sweep for dead chats, and a wake-me-only-for-serious rule.",
+  "author": {
+    "name": "Ironstrike"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "kit-core"
+  ]
+}
