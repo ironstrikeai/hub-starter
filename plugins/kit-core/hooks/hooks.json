@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/ledger/ledger-banner-hook.py\""
+            "command": "for c in python3 python py; do \"$c\" -c \"\" >/dev/null 2>&1 && exec \"$c\" \"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py\" ledger/ledger-banner-hook.py; done; exit 0"
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/report-gate/report-gate.py\""
+            "command": "for c in python3 python py; do \"$c\" -c \"\" >/dev/null 2>&1 && exec \"$c\" \"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py\" report-gate/report-gate.py; done; exit 0"
           }
         ]
       }
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/memory/pre_compact_stub.py\""
+            "command": "for c in python3 python py; do \"$c\" -c \"\" >/dev/null 2>&1 && exec \"$c\" \"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py\" memory/pre_compact_stub.py; done; exit 0"
           }
         ]
       }
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/memory/compact_pickup.py\""
+            "command": "for c in python3 python py; do \"$c\" -c \"\" >/dev/null 2>&1 && exec \"$c\" \"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py\" memory/compact_pickup.py; done; exit 0"
           }
         ]
       }

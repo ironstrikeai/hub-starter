@@ -4,7 +4,7 @@
 .gitignore	6	Keeps build junk, secrets and logs out of git	core
 LICENSE	21	MIT License (interim holder: hub-starter contributors)	core
 MANIFEST.txt	-	This table: every file that ships	core
-README.md	149	Start here: what it is, 5-minute install, what it never does	docs
+README.md	164	Start here: what it is, 5-minute install, what it never does	docs
 VERSION	1	Version number	core
 docs/ADOPT-ONE-PIECE.md	273	Take one pattern at a time: install and try each on its own	docs
 docs/ALWAYS-RUNNING.md	82	Keep work going while you are away: set up the feed loop, read the doctor lines, pause it	docs
@@ -19,10 +19,12 @@ docs/TROUBLESHOOTING.md	98	Symptom and fix for the common problems	docs
 docs/WINDOWS.md	201	Windows 11 guide: run the kit inside WSL2, step by step, with what you should see	docs
 docs/test.sh	7	Runs the docs checks	docs
 docs/test_docs.py	169	16 tests: matrix matches pattern.json and MANIFEST, mentioned paths, commands and doctor rows exist, no machine or private hub paths, no real ticket numbers, loop docs linked, Windows guide linked and honest	docs
-install.ps1	59	TODO: purpose	core
-install.sh	73	Installer: copies patterns into ~/.claude/hubkit, never overwrites, never writes settings.json	install
+install.ps1	93	TODO: purpose	core
+install.sh	102	Installer: copies patterns into ~/.claude/hubkit, never overwrites, never writes settings.json	install
+kit-items.txt	14	TODO: purpose	core
 kit/HOOKS-VERIFIED.md	34	Which Claude Code hook events and fields the kit relies on, and what was checked	kit
 kit/commands/hub.md	92	Generic hub protocol: intake, delegation, gates, proof, approval	kit
+kit/hook_run.py	106	TODO: purpose	core
 kit/packs.json	95	The six live packs for the plugin generator: plugin name, patterns, dependencies	kit
 kit/settings.snippet.json	23	Hook entries to merge into your settings.json yourself	kit
 kit/settings.snippet.loop.json	8	Optional Stop hook entry for the work-loop Stop arm (off by default)	kit
@@ -219,6 +221,7 @@ plugins/kit-always-running/hubkit/schedule-examples/windows-keepalive.task.xml	3
 plugins/kit-capped-builder/.claude-plugin/plugin.json	12	TODO: purpose	core
 plugins/kit-capped-builder/agents/builder.md	38	TODO: purpose	core
 plugins/kit-capped-builder/hooks/hooks.json	15	TODO: purpose	core
+plugins/kit-capped-builder/hubkit/_run.py	106	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/model-guard/README.md	68	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/model-guard/gate_round_cap.py	320	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/model-guard/model-guard.py	448	TODO: purpose	core
@@ -233,6 +236,7 @@ plugins/kit-core/agents/judge.md	20	TODO: purpose	core
 plugins/kit-core/agents/planner.md	32	TODO: purpose	core
 plugins/kit-core/agents/playtester.md	42	TODO: purpose	core
 plugins/kit-core/hooks/hooks.json	44	TODO: purpose	core
+plugins/kit-core/hubkit/_run.py	106	TODO: purpose	core
 plugins/kit-core/hubkit/deadman/README.md	104	TODO: purpose	core
 plugins/kit-core/hubkit/deadman/deadman.py	339	TODO: purpose	core
 plugins/kit-core/hubkit/doctor/README.md	107	TODO: purpose	core
@@ -269,6 +273,7 @@ plugins/kit-decision-cards/hubkit/verify-watch/README.md	52	TODO: purpose	core
 plugins/kit-decision-cards/hubkit/verify-watch/verify_watch.py	213	TODO: purpose	core
 plugins/kit-many-chats/.claude-plugin/plugin.json	12	TODO: purpose	core
 plugins/kit-many-chats/hooks/hooks.json	15	TODO: purpose	core
+plugins/kit-many-chats/hubkit/_run.py	106	TODO: purpose	core
 plugins/kit-many-chats/hubkit/dup-worker-check/README.md	73	TODO: purpose	core
 plugins/kit-many-chats/hubkit/dup-worker-check/dup-worker-check.py	156	TODO: purpose	core
 plugins/kit-many-chats/hubkit/dup-worker-check/dup-worker-hook.py	72	TODO: purpose	core
@@ -297,7 +302,7 @@ plugins/kit-measure-improve/hubkit/gate-metrics/gate_metrics.py	132	TODO: purpos
 plugins/kit-measure-improve/hubkit/improve/README.md	118	TODO: purpose	core
 plugins/kit-measure-improve/hubkit/improve/bug_sweep.py	360	TODO: purpose	core
 plugins/kit-measure-improve/hubkit/improve/improve.py	679	TODO: purpose	core
-tools/build_marketplace.py	237	Turns the patterns into Claude Code plugins: one zip per pack plus a manifest with sha256 and dependencies	core
+tools/build_marketplace.py	254	Turns the patterns into Claude Code plugins: one zip per pack plus a manifest with sha256 and dependencies	core
 tools/e2e.sh	112	Fresh-machine 5-step scenario in a scratch HOME (part of test-all --core)	core
 tools/githooks/pre-commit	3	Git hook: refuses a commit whose author or committer is not the kit identity	core
 tools/githooks/pre-merge-commit	3	Git hook: refuses a merge commit whose identity is not the kit identity	core
@@ -308,19 +313,23 @@ tools/install-hooks.sh	9	Points a clone at tools/githooks so the identity guard 
 tools/install.py	488	Installer logic: pattern selection, safe copy, snippet generation, local install log	install
 tools/mutation-check.sh	120	Breaks each scanner rule in a temp copy; tests must fail	core
 tools/prepush-check.sh	42	The gate: run before sharing the repo	core
+tools/regen-plugins.sh	13	TODO: purpose	core
 tools/scan.py	640	Leak scanner (secrets, paths, names, identity)	core
 tools/scan_artifacts.py	138	Scrub gate for built plugin zips and the gate Worker bundle: same leak rules as scan.py, member names too, nested zips, never prints matched text	core
 tools/ship-list.sh	3	Prints or checks this table	core
 tools/ship-slice.sh	40	Ship a finished slice: tests, prepush, fast-forward-only push, verify remote equals HEAD	core
 tools/ship_list.py	69	Implementation of ship-list.sh	core
 tools/test-all.sh	18	Runs the kit's test suites (--core is the fast set, --full adds the slow hygiene tier)	core
+tools/test-dedupe.sh	57	TODO: purpose	core
 tools/test-install.sh	53	Runs the installer tests in a scratch HOME; --mutate breaks each guard	install
 tools/test-marketplace.sh	7	Runs the plugin generator tests	core
 tools/test-open-install.sh	20	TODO: purpose	core
 tools/test-scan-hygiene.sh	85	Tests the scanner tooling: no __pycache__ left behind; a failed mutant layout, a lost, duplicated or missing worker result all fail the mutation run (small subsets, runs in --full)	core
 tools/test-scan.sh	8	Runs the scanner tests	core
 tools/test-ship-slice.sh	86	Tests ship-slice against a temp bare remote: non-ff, dirty, planted path, force flags, remote race	core
+tools/test-windows-hooks.sh	6	TODO: purpose	core
 tools/test_install.py	582	53 tests: fresh install, second run changes nothing, settings.json untouched, kept files, dry run, pattern.json checks, native-Windows stop	install
-tools/test_marketplace.py	224	13 tests: dependencies, same bytes twice, hook paths, validate --strict, install into a scratch HOME, doctor plugin mode, uninstall	core
+tools/test_marketplace.py	227	13 tests: dependencies, same bytes twice, hook paths, validate --strict, install into a scratch HOME, doctor plugin mode, uninstall	core
 tools/test_scan.py	1124	Scanner tests: one per leak type	core
 tools/test_scan_artifacts.py	137	8 tests: six planted leak kinds fail, hostile zips, nested and corrupt zips, build fails and removes dist on a leak	core
+tools/test_windows_hooks.py	144	TODO: purpose	core

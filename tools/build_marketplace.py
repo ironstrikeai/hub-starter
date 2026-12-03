@@ -11,7 +11,7 @@ Writes under --out (default build/, git-ignored):
   dist/manifest.json           plugin, version, sha256, size, dependencies, pack id, patterns (what a gate Worker serves)
 
 Rules that keep it honest (each is a test in tools/test_marketplace.py):
-- Hook commands become  python3 "${CLAUDE_PLUGIN_ROOT}/hubkit/<pattern>/<script>"  and the script must be in the zip.
+- Hook commands run hubkit/_run.py (kit/hook_run.py, the Windows-safe launcher) with <pattern>/<script>; the script must be in the zip.
 - A pack that needs another pack lists it in plugin.json "dependencies" (everything non-core depends on kit-core).
 - A pattern that depends_on another must have it in the same plugin or in a plugin it depends on.
 - Same input gives the same zip bytes (same sha256 twice).
@@ -21,6 +21,7 @@ Stdlib only. Exit 0 = built, 1 = refused (a bad input), 2 = usage.
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -57,7 +58,10 @@ def convert_hook(command):
     rel = parts[1][len(HOOK_PREFIX):]
     if ".." in rel.split("/") or rel.startswith("/") or "\\" in rel:
         raise Refuse("hook path escapes the plugin: %r" % command)
-    return '%s "${CLAUDE_PLUGIN_ROOT}/hubkit/%s"' % (parts[0], rel), rel
+    # Windows-safe: the first working interpreter (python3, python, py) runs the launcher; none found = exit 0 silently.
+    cmd = ('for c in python3 python py; do "$c" -c "" >/dev/null 2>&1 && exec "$c" '
+           '"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py" %s; done; exit 0' % rel)
+    return cmd, rel
 
 
 def load_patterns():
@@ -135,6 +139,8 @@ def build_plugin(pack, patterns, version, out):
             if m:
                 block["matcher"] = m
             hooks.setdefault(h["event"], []).append(block)
+    if hooks:
+        write(os.path.join(pdir, "hubkit", "_run.py"), open(os.path.join(ROOT, "kit", "hook_run.py"), "rb").read(), 0o755)
     pj = {
         "name": pack["plugin"],
         "version": version,
@@ -177,10 +183,20 @@ def build(out, marketplace_name="ironstrike-kit"):
     packs = plan(read_json(os.path.join(ROOT, "kit", "packs.json")), patterns)
     shutil.rmtree(os.path.join(out, "dist"), ignore_errors=True)
     shutil.rmtree(os.path.join(out, "marketplace"), ignore_errors=True)
+    items = []
     manifest = {"kit_version": version, "marketplace": marketplace_name, "plugins": []}
     entries = []
     for pack in packs:
         pdir = build_plugin(pack, patterns, version, out)
+        pd = os.path.join(out, "plugins", pack["plugin"])
+        for fn in sorted(os.listdir(os.path.join(pd, "agents"))) if os.path.isdir(os.path.join(pd, "agents")) else []:
+            items.append("%s agent %s" % (pack["plugin"], fn[:-3]))
+        hj = os.path.join(pd, "hooks", "hooks.json")
+        if os.path.isfile(hj):
+            for blocks in json.load(open(hj))["hooks"].values():
+                for b in blocks:
+                    for h in b["hooks"]:
+                        items.append("%s hook %s" % (pack["plugin"], re.search(r"_run\.py\" (\S+);", h["command"]).group(1).rsplit("/", 1)[-1]))
         digest, size = zip_plugin(pdir, os.path.join(out, "dist", pack["plugin"] + ".zip"))
         manifest["plugins"].append({
             "plugin": pack["plugin"], "part_id": pack["id"], "version": version,
@@ -196,6 +212,7 @@ def build(out, marketplace_name="ironstrike-kit"):
     write(os.path.join(mroot, ".claude-plugin", "marketplace.json"), json.dumps({
         "name": marketplace_name, "description": "Ironstrike Claude Code starter kit (local build)",
         "owner": {"name": OWNER}, "plugins": entries}, indent=2) + "\n")
+    write(os.path.join(out, "kit-items.txt"), "# plugin kind name (what the installers check against your own ~/.claude before installing)\n" + "\n".join(sorted(set(items))) + "\n")
     write(os.path.join(out, "dist", "manifest.json"), json.dumps(manifest, indent=2) + "\n")
     return manifest
 

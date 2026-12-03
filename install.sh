@@ -66,8 +66,37 @@ if ! claude plugin marketplace add "$REPO"; then
   claude plugin marketplace add "$REPO"
 fi
 claude plugin marketplace update "$MARKET" || true
+
+# Same-name check (no double runs): what the kit would add is compared with what you already have in ~/.claude.
+# KIT_ITEMS_FILE (a local copy of kit-items.txt) and CLAUDE_CONFIG_DIR exist for the offline test.
+CDIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+if [ -n "${KIT_ITEMS_FILE:-}" ]; then ITEMS="$(cat "$KIT_ITEMS_FILE" 2>/dev/null || true)"
+else ITEMS="$(curl -fsSL "https://raw.githubusercontent.com/$REPO/main/kit-items.txt" 2>/dev/null || true)"; fi
+have_item() { # kind name
+  case "$1" in
+    agent) [ -f "$CDIR/agents/$2.md" ] ;;
+    command) [ -f "$CDIR/commands/$2.md" ] ;;
+    hook) grep -qsF "$2" "$CDIR/settings.json" "$CDIR/settings.local.json" ;;
+    *) return 1 ;;
+  esac
+}
+# prints "already have" lines; returns 0 when EVERY item of the plugin is already yours
+check_plugin() {
+  total=0; got=0
+  while read -r pl kind name; do
+    [ "$pl" = "$1" ] || continue
+    total=$((total+1))
+    if have_item "$kind" "$name"; then got=$((got+1)); echo "  already have $name ($kind)"; fi
+  done <<EOF2
+$(printf '%s\n' "$ITEMS" | grep -v '^#')
+EOF2
+  [ "$total" -gt 0 ] && [ "$got" -eq "$total" ]
+}
+echo "Checking your setup for same-name tools..."
+check_plugin kit-core || true   # the parts need core, so it is always installed; a same-name hook of yours makes the kit copy switch itself off
 claude plugin install "kit-core@$MARKET"
 for p in $LIST; do
+  if check_plugin "kit-$p"; then echo "Skipping kit-$p: you already have all of it."; continue; fi
   claude plugin install "kit-$p@$MARKET"
 done
 echo "Done. Start Claude Code with: claude"

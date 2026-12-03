@@ -1,0 +1,14 @@
+# plugin kind name (what the installers check against your own ~/.claude before installing)
+kit-capped-builder agent builder
+kit-capped-builder hook model-guard.py
+kit-core agent bottleneck
+kit-core agent bug-gate
+kit-core agent check-checker
+kit-core agent judge
+kit-core agent planner
+kit-core agent playtester
+kit-core hook compact_pickup.py
+kit-core hook ledger-banner-hook.py
+kit-core hook pre_compact_stub.py
+kit-core hook report-gate.py
+kit-many-chats hook dup-worker-hook.py

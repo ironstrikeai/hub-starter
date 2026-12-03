@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/model-guard/model-guard.py\""
+            "command": "for c in python3 python py; do \"$c\" -c \"\" >/dev/null 2>&1 && exec \"$c\" \"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py\" model-guard/model-guard.py; done; exit 0"
           }
         ],
         "matcher": "Agent|Task|Workflow"

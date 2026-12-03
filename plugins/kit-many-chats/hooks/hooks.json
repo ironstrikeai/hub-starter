@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hubkit/dup-worker-check/dup-worker-hook.py\""
+            "command": "for c in python3 python py; do \"$c\" -c \"\" >/dev/null 2>&1 && exec \"$c\" \"${CLAUDE_PLUGIN_ROOT}/hubkit/_run.py\" dup-worker-check/dup-worker-hook.py; done; exit 0"
           }
         ],
         "matcher": "Agent|Task"

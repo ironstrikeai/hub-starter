@@ -50,9 +50,43 @@ if ($LASTEXITCODE -ne 0) {
   if ($LASTEXITCODE -ne 0) { Write-Host 'Could not add the kit.'; return }
 }
 claude plugin marketplace update $market
+
+# Same-name check (no double runs): what the kit would add is compared with what you already have in ~/.claude.
+$cdir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
+$items = @()
+try {
+  if ($env:KIT_ITEMS_FILE) { $items = Get-Content $env:KIT_ITEMS_FILE }
+  else { $items = (Invoke-RestMethod ('https://raw.githubusercontent.com/' + $repo + '/main/kit-items.txt')) -split "`n" }
+} catch { $items = @() }
+$items = @($items | Where-Object { $_ -and -not $_.StartsWith('#') })
+function Test-Have($kind, $name) {
+  if ($kind -eq 'agent') { return (Test-Path (Join-Path $cdir ('agents/' + $name + '.md'))) }
+  if ($kind -eq 'command') { return (Test-Path (Join-Path $cdir ('commands/' + $name + '.md'))) }
+  if ($kind -eq 'hook') {
+    foreach ($f in 'settings.json', 'settings.local.json') {
+      $fp = Join-Path $cdir $f
+      if ((Test-Path $fp) -and ((Get-Content $fp -Raw) -like ('*' + $name + '*'))) { return $true }
+    }
+  }
+  return $false
+}
+# prints "already have" lines; returns $true when EVERY item of the plugin is already yours
+function Test-HaveAll($plugin) {
+  $total = 0; $got = 0
+  foreach ($line in $items) {
+    $w = $line -split '\s+'
+    if ($w.Count -lt 3 -or $w[0] -ne $plugin) { continue }
+    $total++
+    if (Test-Have $w[1] $w[2]) { $got++; Write-Host ('  already have ' + $w[2] + ' (' + $w[1] + ')') }
+  }
+  return ($total -gt 0 -and $got -eq $total)
+}
+Write-Host 'Checking your setup for same-name tools...'
+$null = Test-HaveAll 'kit-core'   # the parts need core, so it is always installed; a same-name hook of yours makes the kit copy switch itself off
 claude plugin install ('kit-core@' + $market)
 if ($LASTEXITCODE -ne 0) { Write-Host 'Could not install kit-core.'; return }
 foreach ($p in $list) {
+  if (Test-HaveAll ('kit-' + $p)) { Write-Host ('Skipping kit-' + $p + ': you already have all of it.'); continue }
   claude plugin install ('kit-' + $p + '@' + $market)
   if ($LASTEXITCODE -ne 0) { Write-Host ('Could not install ' + $p + '.'); return }
 }

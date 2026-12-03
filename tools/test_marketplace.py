@@ -113,8 +113,11 @@ class Build(unittest.TestCase):
                         cmd = h["command"]
                         self.assertNotIn("HUBKIT_HOME", cmd)
                         self.assertIn('"${CLAUDE_PLUGIN_ROOT}/hubkit/', cmd)
-                        rel = cmd.split("${CLAUDE_PLUGIN_ROOT}/")[1].rstrip('"')
+                        rel = cmd.split("${CLAUDE_PLUGIN_ROOT}/")[1].split('"')[0]
                         self.assertTrue(os.path.isfile(os.path.join(self.out, "plugins", p["plugin"], rel)), cmd)
+                        script = cmd.split('_run.py" ')[1].split(";")[0]
+                        self.assertTrue(os.path.isfile(os.path.join(self.out, "plugins", p["plugin"], "hubkit", script)), cmd)
+                        self.assertTrue(cmd.endswith("; done; exit 0"), cmd)   # no interpreter found = silent exit 0
         self.assertGreaterEqual(seen, 6, "ledger, memory x2, report-gate, model-guard, dup-worker should all be wired")
 
     def test_matchers_equal_the_doctors(self):
