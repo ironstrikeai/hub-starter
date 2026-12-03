@@ -38,10 +38,10 @@ import subprocess
 import sys
 import unicodedata
 
-ALLOWED_EXT = (".md", ".py", ".sh", ".json", ".mjs", ".txt", ".plist.example", ".task.xml")
+ALLOWED_EXT = (".md", ".py", ".sh", ".json", ".mjs", ".ps1", ".txt", ".plist.example", ".task.xml")
 ALLOWED_NAMES = {"LICENSE", "VERSION", ".gitignore", ".gitattributes"}
 # Extensionless command-line scripts that ship, by exact path (content is still scanned).
-ALLOWED_SCRIPT_PATHS = {"patterns/ledger/ledger", "tools/githooks/pre-commit", "tools/githooks/pre-merge-commit"}
+ALLOWED_SCRIPT_PATHS = {"patterns/ledger/ledger", "plugins/kit-core/hubkit/ledger/ledger", "tools/githooks/pre-commit", "tools/githooks/pre-merge-commit"}
 MAX_FIXTURE_TICKET = 10
 
 # Patterns are assembled from pieces so this file does not trip itself.
