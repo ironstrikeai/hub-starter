@@ -45,7 +45,9 @@ for p in $(echo "$PARTS" | tr ',' ' '); do
   esac
 done
 
-if ! command -v git >/dev/null 2>&1; then
+# `command -v git` is not enough: on a Mac with no developer tools, /usr/bin/git is Apple's placeholder that only
+# offers to install them and fails when run. So git must actually run.
+if ! command -v git >/dev/null 2>&1 || ! git --version >/dev/null 2>&1; then
   echo "Git is needed. On a Mac, run: xcode-select --install   (then paste the line again)."
   echo "On Linux, install git with your package manager, then paste the line again."
   exit 1

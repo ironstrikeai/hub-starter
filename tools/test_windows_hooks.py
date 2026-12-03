@@ -121,6 +121,41 @@ class WindowsHooks(unittest.TestCase):
         finally:
             os.remove(sp)
 
+    def test_real_model_guard_block_keeps_its_reason(self):
+        # The REAL guard (not a made-up script): an Agent call with no model is refused with exit 2 AND its reason on stderr.
+        # model-guard leaves through os._exit(2); the launcher must still hand the message over.
+        payload = {"hook_event_name": "PreToolUse", "session_id": "s1", "tool_name": "Agent",
+                   "tool_input": {"subagent_type": "general-purpose", "description": "x", "prompt": "do a thing"}}
+        seen = 0
+        for plugin, event, cmd in hooks_of(self.out):
+            if "model-guard" not in cmd:
+                continue
+            seen += 1
+            for ass in ("1", None):
+                e = self.env(plugin, self.bin)
+                if ass is None:
+                    del e["HUBKIT_ASSUME_WINDOWS"]
+                r = subprocess.run(["/bin/sh", "-c", cmd], input=json.dumps(payload), capture_output=True, text=True, env=e, timeout=60)
+                self.assertEqual(r.returncode, 2, "assume_windows=%s rc=%s err=%r" % (ass, r.returncode, r.stderr))
+                self.assertIn("Blocked", r.stderr, "the block must carry its reason (assume_windows=%s)" % ass)
+                self.assertIn("model", r.stderr)
+        self.assertGreaterEqual(seen, 1)
+
+    def test_launcher_keeps_block_from_os_exit(self):
+        d = os.path.join(self.tmp, "blk2")
+        os.makedirs(d)
+        import shutil
+        shutil.copy(os.path.join(ROOT, "kit", "hook_run.py"), os.path.join(d, "_run.py"))
+        with open(os.path.join(d, "exit2.py"), "w") as f:
+            f.write("import os, sys\nsys.stderr.write('blocked: why\\n')\nsys.stderr.flush()\nos._exit(2)\n")
+        with open(os.path.join(d, "exit1.py"), "w") as f:
+            f.write("import os, sys\nsys.stderr.write('oops\\n')\nos._exit(1)\n")
+        e = self.env("kit-core", self.bin)
+        r = subprocess.run([sys.executable, os.path.join(d, "_run.py"), "exit2.py"], capture_output=True, text=True, env=e)
+        self.assertEqual((r.returncode, r.stderr), (2, "blocked: why\n"))
+        r = subprocess.run([sys.executable, os.path.join(d, "_run.py"), "exit1.py"], capture_output=True, text=True, env=e)
+        self.assertEqual((r.returncode, r.stderr), (0, ""))
+
     def test_launcher_keeps_a_deliberate_block(self):
         # a script that exits 2 with a message keeps both on Windows (that is a block, not a crash)
         d = os.path.join(self.tmp, "blk")

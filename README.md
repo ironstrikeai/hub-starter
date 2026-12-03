@@ -26,7 +26,7 @@ Honest status. "Verified" means a test that runs the real files in a Windows-lik
 
 | Part | Windows status |
 | --- | --- |
-| The six hooks (ledger banner, report check, memory save and pick-up, model check, double-worker check) | Windows-verified by test: each exits 0 with no error text, even with no Python found. Not yet confirmed on a real PC. |
+| The six hooks (ledger banner, report check, memory save and pick-up, model check, double-worker check) | Windows-verified by test: each exits 0 with no error text, even with no Python found (the model check keeps its reason when it deliberately refuses a call). Not yet confirmed on a real PC. |
 | Same-name check in the installers (`install.ps1`, `install.sh`) | Verified: run under PowerShell 7 and bash with a stand-in `claude`. It says "already have X" and does not install what you already have. Real Windows run: not yet. |
 | Helper agents (judge, bug-gate, bottleneck, planner, playtester, check-checker, builder) | Plain text files, no code: they work on Windows. |
 | `install.ps1` winget and Claude Code steps | NOT verified (needs a real Windows PC). |

@@ -74,8 +74,21 @@ def main(argv):
     import io
     real_err = sys.stderr
     buf = io.StringIO() if _windows() else None
+    real_exit = os._exit
     if buf is not None:
         sys.stderr = buf
+
+        def _exit_keeping_block(code=0):
+            # A hook that leaves with os._exit skips the code below, so its message would be lost: hand it over here.
+            if code == 2:
+                try:
+                    real_err.write(buf.getvalue())
+                    real_err.flush()
+                except BaseException:
+                    pass
+                real_exit(2)
+            real_exit(0)
+        os._exit = _exit_keeping_block
     rc = 0
     try:
         runpy.run_path(target, run_name="__main__")
@@ -94,6 +107,7 @@ def main(argv):
         rc = 1
     finally:
         sys.stderr = real_err
+        os._exit = real_exit
     if buf is not None:
         if rc == 2:
             real_err.write(buf.getvalue())   # a deliberate block keeps its message
