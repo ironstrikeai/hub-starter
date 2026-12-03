@@ -7,7 +7,7 @@ VERSION	1	Version number	core
 LICENSE	21	MIT License (interim holder: hub-starter contributors)	core
 docs/ADOPT-ONE-PIECE.md	273	Take one pattern at a time: install and try each on its own	docs
 docs/ALWAYS-RUNNING.md	82	Keep work going while you are away: set up the feed loop, read the doctor lines, pause it	docs
-docs/CLOUD-HQ.md	46	Optional online HQ: what leaves your machine, the steps, how to remove it	docs
+docs/CLOUD-HQ.md	52	Optional online HQ: what leaves your machine, the steps, how to remove it	docs
 docs/FIRST-TICKET.md	77	Walk one ticket end to end: plan, build, proof, review	docs
 docs/GLOSSARY.md	25	Plain meanings for the words the guides use (lane, hub, brief, breaker)	docs
 docs/IMPROVEMENT-LOOP.md	66	The measure-then-fix method and the plan template (problem, cause, fix, proof, must block, must allow)	docs
