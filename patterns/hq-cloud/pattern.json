@@ -1,0 +1,14 @@
+{
+  "name": "hq-cloud",
+  "core": false,
+  "summary": "Publish your own HQ page to your own Cloudflare account behind a sign-in cookie, after a leak scan that refuses on any finding.",
+  "files": ["worker.mjs", "wrangler.template.json", "hq_scan.py", "hq-publish.sh"],
+  "hooks": [],
+  "env": {
+    "WRANGLER": "optional: the wrangler command to run (default: npx wrangler)",
+    "HQ_PY": "optional: path to hq-lite's hq.py (default: ../hq-lite/hq.py)"
+  },
+  "needs": ["python3 (3.9 or newer)", "node 18 or newer", "a Cloudflare account you log in to with wrangler login", "macOS or Linux"],
+  "depends_on": ["hq-lite"],
+  "test": "bash patterns/hq-cloud/test.sh"
+}

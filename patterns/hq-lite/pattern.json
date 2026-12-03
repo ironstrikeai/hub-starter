@@ -1,0 +1,14 @@
+{
+  "name": "hq-lite",
+  "core": false,
+  "summary": "One static page of your own tickets, decisions and recent reports, opened from disk with no network.",
+  "files": ["hq.py"],
+  "hooks": [],
+  "env": {
+    "LEDGER_PATH": "optional: ledger file to read (default $HUBKIT_HOME/state/ledger.jsonl)",
+    "HUBKIT_HOME": "install root, default ~/.claude/hubkit"
+  },
+  "needs": ["python3 (3.9 or newer)"],
+  "depends_on": [],
+  "test": "bash patterns/hq-lite/test.sh"
+}

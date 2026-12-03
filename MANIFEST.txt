@@ -5,13 +5,14 @@ MANIFEST.txt	-	This table: every file that ships	core
 README.md	97	Start here: what it is, 5-minute install, what it never does	docs
 VERSION	1	Version number	core
 LICENSE	21	MIT License (interim holder: hub-starter contributors)	core
-docs/ADOPT-ONE-PIECE.md	259	Take one pattern at a time: install and try each on its own	docs
+docs/ADOPT-ONE-PIECE.md	273	Take one pattern at a time: install and try each on its own	docs
 docs/ALWAYS-RUNNING.md	82	Keep work going while you are away: set up the feed loop, read the doctor lines, pause it	docs
+docs/CLOUD-HQ.md	46	Optional online HQ: what leaves your machine, the steps, how to remove it	docs
 docs/FIRST-TICKET.md	77	Walk one ticket end to end: plan, build, proof, review	docs
 docs/GLOSSARY.md	25	Plain meanings for the words the guides use (lane, hub, brief, breaker)	docs
 docs/IMPROVEMENT-LOOP.md	66	The measure-then-fix method and the plan template (problem, cause, fix, proof, must block, must allow)	docs
 docs/LESSONS.md	60	Why the pieces are built the way they are (general lessons)	docs
-docs/PATTERN-MATRIX.md	59	Table: pattern, files, tests, hooks, dependencies	docs
+docs/PATTERN-MATRIX.md	61	Table: pattern, files, tests, hooks, dependencies	docs
 docs/START-HERE.md	85	TODO: purpose	core
 docs/TROUBLESHOOTING.md	98	Symptom and fix for the common problems	docs
 docs/WINDOWS.md	201	Windows 11 guide: run the kit inside WSL2, step by step, with what you should see	docs
@@ -92,6 +93,20 @@ patterns/groomer/groomer.py	317	Plain-rule groomer: finish line, kind and grade 
 patterns/groomer/pattern.json	24	Pattern metadata: files, hook, env, needs	groomer
 patterns/groomer/test.sh	68	Runs the tests in a scratch HOME; --mutate breaks each guard	groomer
 patterns/groomer/test_groomer.py	207	15 tests: modes, finish lines, folding rules, protected sources, hostile titles, counts-only log	groomer
+patterns/hq-cloud/README.md	41	Pattern guide: what it fixes, install, use, test	hq-cloud
+patterns/hq-cloud/hq-publish.sh	51	Build, leak-scan, and only on a clean scan deploy your HQ to your own Cloudflare account	hq-cloud
+patterns/hq-cloud/hq_scan.py	99	Leak check for an HQ bundle: emails, ids, key shapes, hostnames, paths, your own words	hq-cloud
+patterns/hq-cloud/pattern.json	14	Pattern metadata: files, env, needs	hq-cloud
+patterns/hq-cloud/test.sh	60	Runs the tests in a scratch HOME; --mutate breaks each guard	hq-cloud
+patterns/hq-cloud/test_publish.py	173	15 tests: publish refuses on every planted leak and never calls wrangler; scan categories	hq-cloud
+patterns/hq-cloud/test_worker.mjs	155	11 tests: no cookie gets login html and zero data, wrong phrase, forged and expired cookies, fail closed	hq-cloud
+patterns/hq-cloud/worker.mjs	117	Cloudflare Worker: sign-in cookie gate in front of your HQ files	hq-cloud
+patterns/hq-cloud/wrangler.template.json	10	Worker config template (name filled in by hq-publish.sh, no account ids)	hq-cloud
+patterns/hq-lite/README.md	36	Pattern guide: what it fixes, install, use, test	hq-lite
+patterns/hq-lite/hq.py	157	Turns your ledger into one static HQ page (no scripts, no network)	hq-lite
+patterns/hq-lite/pattern.json	14	Pattern metadata: files, env, needs	hq-lite
+patterns/hq-lite/test.sh	43	Runs the tests in a scratch HOME; --mutate breaks each guard	hq-lite
+patterns/hq-lite/test_hq.py	116	11 tests: titles render, sections, escaping, bad lines, reused ids, no network	hq-lite
 patterns/improve/README.md	118	Pattern guide: sources, refusal reasons, measured closure, limits	core
 patterns/improve/bug_sweep.py	360	Bug sweep: runs the operator's smoke command on unswept merged work; a failure becomes a candidate	core
 patterns/improve/improve.py	679	Empty-queue policy: capped, evidence-backed candidates; closes only on its own before/after reading	core

@@ -30,6 +30,8 @@ without flags.
 | card-guard | no | `card_guard.py`, `worker_card.py` | `bash patterns/card-guard/test.sh` (16) | none (workers call `worker_card.py`) | nothing (pairs well with report-gate) |
 | verify-watch | no | `verify_watch.py` | `bash patterns/verify-watch/test.sh` (11) | none | nothing (pairs well with groomer) |
 | board-keeper | no | `board_keeper.py` | `bash patterns/board-keeper/test.sh` (21) | none (call from a schedule) | nothing (pairs well with ledger and verify-watch) |
+| hq-lite | no | `hq.py` | `bash patterns/hq-lite/test.sh` (11) | none | nothing (reads the ledger file) |
+| hq-cloud | no | `worker.mjs`, `wrangler.template.json`, `hq_scan.py`, `hq-publish.sh` | `bash patterns/hq-cloud/test.sh` (15) | none | hq-lite, Node 18+ (11 more Node tests), your own Cloudflare account |
 | schedule-examples | no | `crontab.example.txt`, `launchd-job.plist.example`, `launchd-deadman-check.plist.example`, `crontab.loop.example.txt`, `windows-keepalive.task.xml`, `notify-windows.example.sh` | `bash patterns/schedule-examples/test.sh` (19) | none | deadman |
 
 Every pattern folder also has `README.md` (guide), `pattern.json` (what the installer reads)
