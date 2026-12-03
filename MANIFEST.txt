@@ -316,6 +316,7 @@ tools/ship_list.py	69	Implementation of ship-list.sh	core
 tools/test-all.sh	18	Runs the kit's test suites (--core is the fast set, --full adds the slow hygiene tier)	core
 tools/test-install.sh	53	Runs the installer tests in a scratch HOME; --mutate breaks each guard	install
 tools/test-marketplace.sh	7	Runs the plugin generator tests	core
+tools/test-open-install.sh	20	TODO: purpose	core
 tools/test-scan-hygiene.sh	85	Tests the scanner tooling: no __pycache__ left behind; a failed mutant layout, a lost, duplicated or missing worker result all fail the mutation run (small subsets, runs in --full)	core
 tools/test-scan.sh	8	Runs the scanner tests	core
 tools/test-ship-slice.sh	86	Tests ship-slice against a temp bare remote: non-ff, dirty, planted path, force flags, remote race	core
