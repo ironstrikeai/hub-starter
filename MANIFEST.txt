@@ -145,7 +145,7 @@ patterns/memory/pre_compact_stub.py	108	TODO: purpose	core
 patterns/memory/test.sh	48	TODO: purpose	core
 patterns/memory/test_memory.py	172	TODO: purpose	core
 patterns/model-guard/README.md	68	Pattern guide: what it fixes, install, use, test	core
-patterns/model-guard/gate_round_cap.py	320	Helper: gate round cap and many-items warning, imported by model-guard.py	core
+patterns/model-guard/gate_round_cap.py	389	Helper: gate round cap and many-items warning, imported by model-guard.py	core
 patterns/model-guard/model-guard.py	448	PreToolUse hook: refuses Agent/Task calls with no model; indexes builder and bug-gate spawns	core
 patterns/model-guard/pattern.json	22	Pattern metadata: files, hook, env, needs	core
 patterns/model-guard/selfcheck_admit.py	215	Helper: bug-gate admission, warns (later blocks) when a gate brief names a commit with no green self-check record, imported by model-guard.py	core
@@ -223,7 +223,7 @@ plugins/kit-capped-builder/agents/builder.md	38	TODO: purpose	core
 plugins/kit-capped-builder/hooks/hooks.json	15	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/_run.py	106	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/model-guard/README.md	68	TODO: purpose	core
-plugins/kit-capped-builder/hubkit/model-guard/gate_round_cap.py	320	TODO: purpose	core
+plugins/kit-capped-builder/hubkit/model-guard/gate_round_cap.py	389	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/model-guard/model-guard.py	448	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/model-guard/selfcheck_admit.py	215	TODO: purpose	core
 plugins/kit-capped-builder/hubkit/turn-cap-builder/README.md	71	TODO: purpose	core

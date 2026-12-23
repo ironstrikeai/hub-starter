@@ -211,9 +211,77 @@ def is_exempt(prompt):
         return False
 
 
+_SID_OK = re.compile(r"[0-9A-Za-z-]{8,64}")
+_REFUSED_HEAD = "PreToolUse:Agent hook error"
+
+
+def _session_transcript(sid):
+    """The harness's own log of the session that asked for a start, or None. GATE_SUBAGENT_ROOT (tests) holds <sid>.jsonl."""
+    if not _SID_OK.fullmatch(sid or ""):
+        return None
+    root = os.environ.get("GATE_SUBAGENT_ROOT")
+    if root:
+        cands = [os.path.join(root, sid + ".jsonl")]
+    else:
+        base = os.path.join(os.path.expanduser("~"), ".claude/projects")
+        cands = [os.path.join(base, p, sid + ".jsonl") for p in os.listdir(base)]
+    return next((c for c in cands if os.path.isfile(c)), None)
+
+
+def _gate_asks(path):
+    """[(stamp, description, refused_at)] of every bug-gate start asked for in one transcript. refused_at is the stamp of
+    that very call's result when it is a PreToolUse hook error (the harness then never starts the agent), else None."""
+    asks, refused = {}, {}
+    with open(path, "r", errors="replace") as f:
+        for ln in f:
+            if '"Agent"' not in ln and _REFUSED_HEAD not in ln:
+                continue
+            try:
+                o = json.loads(ln)
+                items = o["message"]["content"]
+                for x in items if isinstance(items, list) else []:
+                    if o.get("type") == "assistant" and x.get("type") == "tool_use" and x.get("name") == "Agent":
+                        inp = x.get("input") or {}
+                        if inp.get("subagent_type") == "bug-gate":
+                            asks[x["id"]] = (_ts(o.get("timestamp")), inp.get("description"))
+                    elif o.get("type") == "user" and x.get("type") == "tool_result" and x.get("is_error") is True:
+                        c = x.get("content")
+                        if isinstance(c, list):
+                            c = "".join(y.get("text", "") for y in c if isinstance(y, dict))
+                        if isinstance(c, str) and c.startswith(_REFUSED_HEAD):
+                            refused[x.get("tool_use_id")] = _ts(o.get("timestamp"))
+            except Exception:
+                continue
+    return [(st, d, refused.get(i)) for i, (st, d) in asks.items()]
+
+
+def _refused_starts(cands):
+    """Indexes (into cands = [(stamp, row)]) of spawn rows whose start a guard refused. The hooks run side by side,
+    so one writes the row while another refuses the call. A row is dropped only on proof: at least one refused start with
+    its description was open when the row was written (asked before it, refused after it), and no other start of that
+    description was asked in the 120 s before it without being refused. A log cut short before the row's own start can
+    therefore never drop it. No transcript, no open refused call, or any error: the row stays counted."""
+    drop, cache = set(), {}
+    for i, (st, r) in enumerate(cands):
+        try:
+            sid, desc = str(r.get("session_id") or ""), r.get("description")
+            if not isinstance(desc, str) or not desc:
+                continue
+            if sid not in cache:
+                path = _session_transcript(sid)
+                cache[sid] = _gate_asks(path) if path else []
+            near = [end for t, d, end in cache[sid] if d == desc and t is not None and st - 120 <= t <= st + 2]
+            if any(end is not None and end >= st for end in near) and None not in near:
+                drop.add(i)
+        except Exception:
+            continue
+    return drop
+
+
 def prior_reviews(ticket, spawns_path):
-    """(count, [ts, ...]) of earlier bug-gate spawns whose primary is `ticket` (rows marked exempt count too)."""
-    n, stamps = 0, []
+    """(count, [ts, ...]) of earlier bug-gate spawns whose primary is `ticket` (rows marked exempt count too).
+    A start that a hook refused (per the session transcript) is not counted."""
+    cands = []
     with open(spawns_path, "rb") as f:
         for raw in f:
             if ticket.encode() not in raw:
@@ -223,9 +291,10 @@ def prior_reviews(ticket, spawns_path):
             except Exception:
                 continue
             if r.get("subagent_type") == "bug-gate" and r.get("primary") == ticket:
-                n += 1
-                stamps.append(_ts(r.get("ts")) or 0.0)
-    return n, stamps
+                cands.append((_ts(r.get("ts")) or 0.0, r))
+    no = _refused_starts(cands)
+    stamps = [st for i, (st, _) in enumerate(cands) if i not in no]
+    return len(stamps), stamps
 
 
 def has_cut_note(ticket, ledger_path, stamps):
