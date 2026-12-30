@@ -23,3 +23,16 @@ Plain meanings for the words the guides use.
 - **hook**: a command Claude Code runs automatically at an event (before a tool call, when a
   helper stops). Hooks are switched on by entries in your `settings.json`.
 - **proof**: a file, a commit, a link, or real command output attached to a ticket.
+
+## Words from the first day
+
+- **PowerShell / Terminal**: the window where you type to your computer (Windows / Mac).
+- **Claude Code**: Claude working on your computer's files. You start it by typing `claude`.
+- **remote control**: using that same chat from your phone. The computer does the work.
+- **GitHub**: a website that stores copies of work. You do not need an account.
+- **tokens**: how Claude counts reading and writing. Your plan has a limit that refills.
+- **artifacts**: private web pages Claude makes for you.
+- **hub** (the word): one chat that keeps a to-do list, hands work out and remembers. It is on by itself.
+- **compact**: Claude shortens an old chat to make room. Nothing for you to do.
+
+If you do not know a word, ask Claude: "What is this and why do you need it?"

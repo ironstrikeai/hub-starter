@@ -199,3 +199,19 @@ You should SEE a PASS line for loop-tick.
 | Commands are very slow, or files look odd | You are working under `/mnt/c`. Move the folder to `~` and work from there |
 
 For more on the kit itself see `docs/START-HERE.md` and `docs/TROUBLESHOOTING.md`.
+
+## Native Windows (the one-line install, no WSL2)
+
+Honest status. "Verified" means a test that runs the real files in a Windows-like environment (Git Bash plus Python, no Mac tools, no `HOME`, no `fcntl`) and passes. Nobody has yet run the whole kit on a real Windows PC; the first real Windows user is who found the gaps below.
+
+| Part | Windows status |
+| --- | --- |
+| The six hooks (ledger banner, report check, memory save and pick-up, model check, double-worker check) | Windows-verified by test: each exits 0 with no error text, even with no Python found (the model check keeps its reason when it deliberately refuses a call). Not yet confirmed on a real PC. |
+| Same-name check in the installers (`install.ps1`, `install.sh`) | Verified: run under PowerShell 7 and bash with a stand-in `claude`. It says "already have X" and does not install what you already have. Real Windows run: not yet. |
+| Helper agents (judge, bug-gate, bottleneck, planner, playtester, check-checker, builder) | Plain text files, no code: they work on Windows. |
+| `install.ps1` winget and Claude Code steps | NOT verified (needs a real Windows PC). |
+| Command-line tools (the checked to-do list `ledger`, deadman, doctor, sweep, work loops, locks) | NOT verified on Windows. They need `python3` and some use POSIX-only features. Use the WSL2 steps above for them. |
+| Working mode notes and closing screen (`install.ps1`) | Run under PowerShell 7 on a Mac with a stand-in `claude`. Real Windows run: not yet. |
+| `always-running` schedules, disk guard | Mac and Linux only. The Windows task file is an example, not tested. |
+
+Already have some of these (your own judge, bug-gate, model check...)? The installer checks `~/.claude` first and prints `already have <name>`. A part you already have in full is skipped. A hook with the same file name as one in your `settings.json` switches itself off, so nothing runs twice. Kit agents install under the plugin name (for example `kit-core:judge`), so yours are never overwritten.

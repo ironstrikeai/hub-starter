@@ -1,85 +1,98 @@
-# Start here (for a complete beginner)
+# Start here
 
-This kit gives Claude Code a working system: a ticket list that will not accept "done" without proof, helpers
-(agents) with clear jobs, reviewers that check the work, and a memory that survives a new chat. You do not
-need to know how to code. You need to be able to copy and paste into a terminal.
+For someone who has never used a terminal. Windows or Mac. No coding, no GitHub account, no administrator password for the kit on Windows.
 
-On Windows 11? Use `docs/WINDOWS.md` instead of the steps below; it runs everything inside WSL2.
+## 1. Before you start
 
-## 1. Install the two things you need
+- A paid Claude plan of your own. Pro, the smallest, is enough to begin ([prices](https://claude.com/pricing)). Moving up later is easy: you get credit for the unused time ([how](https://support.claude.com/en/articles/11049752), checked December 30, 2026; Google Play differs). The free plan does not include Claude Code. A work account may not allow it.
+- The Claude app on your phone ([get it](https://claude.ai/mobile)), signed in to the **same account**.
+- A computer that stays on, plugged in and online.
+- Company computer that blocks an install? Ask whoever runs it. Do not work around their rules.
 
-1. **Claude Code.** Follow the install steps at https://code.claude.com/docs (one command), then type `claude`
-   in a terminal once and sign in.
-2. **Python 3.9 or newer.** On a Mac, type `python3 --version` in the Terminal app. If it prints a number, you
-   are done. If not, install it from https://www.python.org/downloads/.
+## 2. Install (once)
 
-## 2. Get the kit and install it
+**Windows:** press the Windows key, type **PowerShell**, press **Enter**. Right-click to paste, press **Enter**:
 
-Get the kit folder from whoever shared it (a zip file or a git link). If it is a zip, unzip it. If it is a
-git link, run `git clone <that link>`. Then in the Terminal app (copy each line, press Enter), going into the
-folder named `hub-starter`:
+```
+irm https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.ps1 | iex
+```
 
-    cd hub-starter
-    ./install.sh --dry-run
+**Mac:** press Command and Space, type **Terminal**, press **Return**. Paste, press **Return**:
 
-The dry run only prints what would happen. It writes nothing. If it looks fine:
+```
+curl -fsSL https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.sh | bash
+```
 
-    ./install.sh --all --wire-settings
+On a Mac it may first ask you to install Apple's developer tools, which can ask for the Mac's password. It takes a few minutes. It ends with **You are set up**.
 
-What this does, in plain words:
+## 3. First start
 
-- **Saves a copy of your current `~/.claude` folder first**, to a folder named `.claude.backup-<date>` in your
-  home folder. If anything ever looks wrong, your old files are there.
-- Puts the kit in `~/.claude/hubkit`, the helpers in `~/.claude/agents`, and the `/hub`, `/log` and
-  `/checkpoint` commands in `~/.claude/commands`. It never replaces a file you already have.
-- Creates your memory folder (a short router file plus folders for logs).
-- Adds the kit's hooks to `~/.claude/settings.json`. It only adds; every setting and hook you had is kept.
+Type `claude`, press **Enter**. The first time, it asks:
 
-Check that it works:
+- Colors: press **Enter**.
+- Sign in: choose your **Claude account**. A web page opens. Sign in, come back.
+- Trust this folder: **Yes**.
 
-    python3 ~/.claude/hubkit/doctor/doctor.py
+"Not recognized" or "not found"? Close the window, open a new one, try again.
 
-It lists what is healthy and prints the exact fix for anything that is not. To remove everything the installer
-wrote: `./install.sh --uninstall`.
+## 4. Your phone
 
-## 3. Fill in two short files
+Type `/remote-control`, press **Enter**, say yes. On the phone, open the Claude app, tap **Code**, tap your computer's chat. Keep the computer awake and the window open.
 
-Open `~/.claude/hubkit/templates/OPERATOR.template.md` in any text editor, replace every `<...>` with your own
-answers (who you are, how you want replies, what must never happen without you), and save it as
-`~/.claude/OPERATOR.md`. Then copy `CLAUDE.template.md` from the same folder to the top folder of a project as
-`CLAUDE.md` and fill that in too. Ten minutes, once.
+To skip this every time: type `/config` and turn on **Enable Remote Control for all sessions**. Then you only need: open PowerShell (or Terminal), type `claude`.
 
-## 4. Your first ticket
+Not there? Check both use the same account. Still not: run `claude update`, start again.
 
-Open Claude Code in your project folder and type `/hub`. The chat becomes your "hub": it files what you ask for
-as tickets, hands the work to helpers, and checks the proof. Then ask for something small, for example:
-"add a hello file to this project". Watch it:
+## 5. You are set up
 
-    python3 ~/.claude/hubkit/ledger/ledger list
+Remember: **open PowerShell, type `claude`, type `/remote-control`.** First thing to ask:
 
-shows your tickets. A ticket only closes when the helper points at proof (a file, a test result, a commit). Try
-closing one with no proof and see it refuse. The slower walk-through, step by step, is `docs/FIRST-TICKET.md`.
+```
+Make me a private dashboard page with my to-dos for work and home. Put what needs me on top with buttons I can tap, and keep it up to date.
+```
 
-## 5. Daily use
+More ideas: `docs/FIRST-JOBS.md`. A word you do not know? Ask Claude: **"What is this and why do you need it?"**
 
-| when | do this |
-|---|---|
-| start of a day | open Claude Code, type `/hub`, it reads the ticket list and tells you what is open |
-| you have an idea | tell the hub; it asks the `planner` helper for a written plan first |
-| work is built | it asks `bug-gate` to review the exact change (and `playtester` for anything people see) |
-| a pause, or before you walk away | type `/checkpoint` (it saves where you stopped to your memory folder) |
-| a new chat | just start; the memory router loads by itself and the hub reads the ticket list |
-| you want a fact remembered | say "remember this"; it files one short note and a one-line pointer |
-| something seems off | `python3 ~/.claude/hubkit/doctor/doctor.py` |
+## 6. When Claude asks permission
 
-Never type `/clear` to "save context"; the memory and the compaction note handle that.
+It shows what it wants to do, then choices.
 
-## 6. Keep going while you are away (optional, later)
+- **Yes:** do it this once.
+- **Yes, and don't ask again:** do not pick this until you know what it is.
+- **No:** safe. Then ask "what would that do?"
 
-Read `docs/ALWAYS-RUNNING.md`. It sets up a small scheduled loop that hands the next ticket to an idle chat.
-Skip it until the daily routine feels natural.
+Not sure, choose **No**. Claude may check some actions itself and ask less. To be asked first, start with `claude --permission-mode manual`. Do not switch permission questions off.
 
-## If something breaks
+## 7. Leaving and coming back
 
-`docs/TROUBLESHOOTING.md` lists the common symptoms and the fix. The first move is always the doctor command
-above. Words you do not know (hub, lane, brief, breaker): `docs/GLOSSARY.md`.
+Say: **"I am closing the laptop, save everything we did."** Wait for the answer, then close.
+
+Claude keeps notes by itself. That line makes it write down where you stopped. Next time, do your three things. To reopen the very same chat instead, type `claude --continue`.
+
+## 8. Old chats on the phone
+
+The list keeps dead ones. To find the live one, run `/remote-control` again on the computer: it shows a square code. Scan it with the phone's camera. You can also name it: `/remote-control Laptop`.
+
+To clear old ones, on a computer go to [claude.ai/code](https://claude.ai/code), open the **...** menu next to a chat, choose **Archive**.
+
+## 9. "It does not know me"
+
+Old chats stay in the old account. In the **old** account, paste:
+
+```
+Write down everything you have learned about me, my work, my projects and how I like answers, as one file.
+```
+
+Save that file to Downloads. In the new one, paste:
+
+```
+I put a file in Downloads, read it and remember it.
+```
+
+From a work account, move only what you are allowed to move.
+
+## What does not work here
+
+On Windows without WSL2, or without Python, the kit's checked to-do list (`ledger`) and its automatic checks do not run. Claude keeps your to-do list in a plain file instead. The full version on Windows: `docs/WINDOWS.md`. Trouble: `docs/TROUBLESHOOTING.md`.
+
+**Later, not now:** a free GitHub account can hold a copy of your work in case the laptop dies.

@@ -4,23 +4,25 @@
 .gitignore	6	Keeps build junk, secrets and logs out of git	core
 LICENSE	21	MIT License (interim holder: hub-starter contributors)	core
 MANIFEST.txt	-	This table: every file that ships	core
-README.md	164	Start here: what it is, 5-minute install, what it never does	docs
+README.md	168	Start here: what it is, 5-minute install, what it never does	docs
 VERSION	1	Version number	core
 docs/ADOPT-ONE-PIECE.md	273	Take one pattern at a time: install and try each on its own	docs
 docs/ALWAYS-RUNNING.md	82	Keep work going while you are away: set up the feed loop, read the doctor lines, pause it	docs
 docs/CLOUD-HQ.md	52	Optional online HQ: what leaves your machine, the steps, how to remove it	docs
+docs/FIRST-JOBS.md	51	Ready prompts: dashboard, mail and calendar	docs
 docs/FIRST-TICKET.md	77	Walk one ticket end to end: plan, build, proof, review	docs
-docs/GLOSSARY.md	25	Plain meanings for the words the guides use (lane, hub, brief, breaker)	docs
+docs/GLOSSARY.md	38	Plain meanings for the words the guides use (lane, hub, brief, breaker)	docs
 docs/IMPROVEMENT-LOOP.md	66	The measure-then-fix method and the plan template (problem, cause, fix, proof, must block, must allow)	docs
 docs/LESSONS.md	60	Why the pieces are built the way they are (general lessons)	docs
 docs/PATTERN-MATRIX.md	61	Table: pattern, files, tests, hooks, dependencies	docs
-docs/START-HERE.md	85	TODO: purpose	core
+docs/REMEMBER.md	17	One phone screen to send as a text	docs
+docs/START-HERE.md	98	A beginner's path, Windows and Mac: install, phone, permissions, leaving, old chats	core
 docs/TROUBLESHOOTING.md	98	Symptom and fix for the common problems	docs
-docs/WINDOWS.md	201	Windows 11 guide: run the kit inside WSL2, step by step, with what you should see	docs
+docs/WINDOWS.md	217	Windows 11 guide: run the kit inside WSL2, step by step, with what you should see	docs
 docs/test.sh	7	Runs the docs checks	docs
-docs/test_docs.py	169	16 tests: matrix matches pattern.json and MANIFEST, mentioned paths, commands and doctor rows exist, no machine or private hub paths, no real ticket numbers, loop docs linked, Windows guide linked and honest	docs
-install.ps1	93	TODO: purpose	core
-install.sh	102	Installer: copies patterns into ~/.claude/hubkit, never overwrites, never writes settings.json	install
+docs/test_docs.py	187	17 tests: matrix matches pattern.json and MANIFEST, mentioned paths, commands and doctor rows exist, no machine or private hub paths, no real ticket numbers, loop docs linked, Windows guide linked and honest	docs
+install.ps1	149	Windows one-line installer: Git and Claude Code for you only, the kit plugins, working mode notes, closing screen	core
+install.sh	154	Installer: copies patterns into ~/.claude/hubkit, never overwrites, never writes settings.json	install
 kit-items.txt	14	TODO: purpose	core
 kit/HOOKS-VERIFIED.md	34	Which Claude Code hook events and fields the kit relies on, and what was checked	kit
 kit/commands/hub.md	92	Generic hub protocol: intake, delegation, gates, proof, approval	kit
@@ -320,7 +322,7 @@ tools/ship-list.sh	3	Prints or checks this table	core
 tools/ship-slice.sh	40	Ship a finished slice: tests, prepush, fast-forward-only push, verify remote equals HEAD	core
 tools/ship_list.py	69	Implementation of ship-list.sh	core
 tools/test-all.sh	18	Runs the kit's test suites (--core is the fast set, --full adds the slow hygiene tier)	core
-tools/test-dedupe.sh	57	TODO: purpose	core
+tools/test-dedupe.sh	82	TODO: purpose	core
 tools/test-install.sh	53	Runs the installer tests in a scratch HOME; --mutate breaks each guard	install
 tools/test-marketplace.sh	7	Runs the plugin generator tests	core
 tools/test-open-install.sh	20	TODO: purpose	core

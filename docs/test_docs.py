@@ -164,6 +164,24 @@ class DocsTests(unittest.TestCase):
             for name in re.findall(r"`(?:PASS |FAIL |WARN |SKIP )?(loop-[a-z]+|stop-arm|failure-register)(?: / [^`]*)?`", read(doc)):
                 self.assertIn('"%s"' % name, src, doc + " " + name)
 
+    def test_beginner_path_is_short_and_says_the_same_everywhere(self):
+        first = read("README.md").split("## Mac or Linux")[0]
+        for s in ("Before you start", "| iex", "Type `claude`", "Type `/remote-control`"):
+            self.assertIn(s, first, s)
+        self.assertLessEqual(len(first.split()), 160, "README Windows screen")
+        self.assertLessEqual(len(read("docs/REMEMBER.md").split()), 90, "REMEMBER.md")
+        for s in read("docs/START-HERE.md").split("\n## ")[1:]:
+            self.assertLessEqual(len(s.split()), 140, s.splitlines()[0])
+        ps, sh = read("install.ps1"), read("install.sh")
+        mode = lambda t: t[t.index("<!-- ironstrike-kit"):t.index("Delete this file to turn this off.")]
+        self.assertEqual(mode(ps), mode(sh))
+        ask = re.search(r"Make me a private dashboard page[^\n]*?up to date\.", sh).group(0)
+        for doc in ("install.ps1", "docs/START-HERE.md", "docs/FIRST-JOBS.md"):
+            self.assertIn(ask, read(doc), doc)
+        for doc in ("README.md", "docs/START-HERE.md", "docs/REMEMBER.md", "docs/FIRST-JOBS.md", "install.ps1", "install.sh"):
+            for bad in (r"dangerously", r"bypassPermissions", r"\$\d\d", r"(?i)verified on (a real )?windows"):
+                self.assertIsNone(re.search(bad, read(doc).split("## Developer install")[0]), doc + " " + bad)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

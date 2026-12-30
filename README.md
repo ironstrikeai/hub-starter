@@ -1,39 +1,43 @@
-# hub-starter
+# hub-starter: a starter kit for Claude Code
 
-## Install the Claude Code starter kit (Windows, easiest way)
+## Windows
 
-1. Press the **Windows key**.
-2. Type **PowerShell** and press **Enter**. A blue window opens.
-3. Copy this ONE line, right-click in the blue window to paste it, then press **Enter**:
+**Before you start**
+
+1. A paid Claude plan of your own. A work account may not allow it.
+2. The Claude app on your phone, signed in to the same account.
+3. A computer that stays on, plugged in and online.
+4. Company computer that blocks installs? Ask whoever runs it.
+
+**Install.** Press the Windows key, type **PowerShell**, press **Enter**. Right-click to paste this line, press **Enter**:
 
 ```
 irm https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.ps1 | iex
 ```
 
-That installs Everything. It sets up Git and Claude Code first if you do not have them (Windows may ask you to say yes), which takes a few minutes. When it says Done, type `claude` and press Enter.
+**Three things to remember**
 
-Everything comes from github.com. No other site is needed for the kit itself.
+1. Open PowerShell.
+2. Type `claude`
+3. Type `/remote-control`
 
-**Mac or Linux:** open Terminal, paste this line, press Return:
+From then on, everything happens in the Claude app on your phone or computer. No GitHub account needed.
+
+[Step by step](docs/START-HERE.md) · [Send it as a text](docs/REMEMBER.md) · [First jobs](docs/FIRST-JOBS.md)
+
+## Mac or Linux
+
+Open **Terminal**, paste this line, press **Return**, then remember the same three things (with Terminal for PowerShell):
 
 ```
 curl -fsSL https://raw.githubusercontent.com/ironstrikeai/hub-starter/main/install.sh | bash
 ```
 
-### What is verified on Windows (read this first)
+---
 
-Honest status. "Verified" means a test that runs the real files in a Windows-like environment (Git Bash plus Python, no Mac tools, no `HOME`, no `fcntl`) and passes. Nobody has yet run the whole kit on a real Windows PC; the first real Windows user is who found the gaps below.
+## More for later
 
-| Part | Windows status |
-| --- | --- |
-| The six hooks (ledger banner, report check, memory save and pick-up, model check, double-worker check) | Windows-verified by test: each exits 0 with no error text, even with no Python found (the model check keeps its reason when it deliberately refuses a call). Not yet confirmed on a real PC. |
-| Same-name check in the installers (`install.ps1`, `install.sh`) | Verified: run under PowerShell 7 and bash with a stand-in `claude`. It says "already have X" and does not install what you already have. Real Windows run: not yet. |
-| Helper agents (judge, bug-gate, bottleneck, planner, playtester, check-checker, builder) | Plain text files, no code: they work on Windows. |
-| `install.ps1` winget and Claude Code steps | NOT verified (needs a real Windows PC). |
-| Command-line tools (ledger, deadman, doctor, sweep, work loops, locks) | NOT verified on Windows. They need `python3` and some use POSIX-only features. Use WSL2 (`docs/WINDOWS.md`) for them. |
-| `always-running` schedules, disk guard | Mac and Linux only. The Windows task file is an example, not tested. |
-
-Already have some of these (your own judge, bug-gate, model check...)? The installer checks `~/.claude` first and prints `already have <name>`. A part you already have in full is skipped. A hook with the same file name as one in your `settings.json` switches itself off, so nothing runs twice. Kit agents install under the plugin name (for example `kit-core:judge`), so yours are never overwritten.
+Not tested start to finish on a real Windows PC yet; what is and is not tested: `docs/WINDOWS.md`. Developers: the full kit starts at "Developer install" below.
 
 ### What you can pick
 
