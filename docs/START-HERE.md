@@ -1,6 +1,6 @@
 # Start here
 
-For someone who has never used a terminal. Windows or Mac. No coding, no GitHub account, no administrator password for the kit on Windows.
+For someone who has never used a terminal. Windows or Mac. No coding, no GitHub account. On Windows everything installs for you only.
 
 ## 1. Before you start
 

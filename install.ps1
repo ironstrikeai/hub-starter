@@ -27,7 +27,7 @@ $company = 'If this computer belongs to a company and it blocks this, ask whoeve
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
   Write-Host 'Installing Git (the kit needs it)...'
   if (Get-Command winget -ErrorAction SilentlyContinue) {
-    # --scope user: for you only, no administrator password
+    # --scope user: install for you only, not for the whole computer
     winget install --id Git.Git -e --scope user --silent --accept-package-agreements --accept-source-agreements
     $env:Path = $env:Path + ';' + $env:LOCALAPPDATA + '\Programs\Git\cmd;C:\Program Files\Git\cmd'
   }
